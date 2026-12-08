@@ -14,7 +14,8 @@ const compromisso =  db.define('compromisso', {
         type: DataTypes.TIME
     },
     userId: {
-
+        type: DataTypes.INTEGER,
+        allowNull: false
     }
     
 })
