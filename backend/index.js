@@ -2,8 +2,7 @@ require('dotenv').config()
 
 const app = require('./app')
 const db = require('./db/conn')
-const models = require('./models/user')
-const models = require('./models/compromisso')
+const models = require('./models/associacao')
 
 
 db.sync().then(() => {
