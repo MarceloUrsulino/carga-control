@@ -20,5 +20,17 @@ module.exports = class userController{
             res.status(422).json({message: 'A confirmação é obrigatória.'})
             return
         }
+        if(senha !== confirmacao){
+            res.status(422).json({message: 'A senha e a confirmação precisam ser iguais.'})
+            return
+        }
+
+        const userExiste = await user.findOne({where: {email: email}})
+        if(!userExiste){
+            res.status(422).json({message: 'E-mail já cadastrado, por favor utilize outro e-mail.'})
+            return
+        }
+
+        
     }
 }
