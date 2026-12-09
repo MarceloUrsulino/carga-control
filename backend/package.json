@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "jest --passWithNoTests",
     "start": "nodemon ./index.js localhost 3000"
   },
   "keywords": [],
@@ -17,5 +17,8 @@
     "mysql2": "^3.26.0",
     "nodemon": "^3.1.14",
     "sequelize": "^6.37.8"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
   }
 }
