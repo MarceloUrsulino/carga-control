@@ -1,5 +1,5 @@
 const user =  require('../models/user')
-
+const bcrypt = require('becrypt')
 module.exports = class userController{
     static async registro(req,res) {
         const { nome, email, senha, confirmacao } = req.body
@@ -31,6 +31,6 @@ module.exports = class userController{
             return
         }
 
-        
+
     }
 }

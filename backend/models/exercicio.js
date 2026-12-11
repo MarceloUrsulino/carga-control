@@ -1,17 +1,14 @@
 const { DataTypes } = require('sequelize')
 const db = require('../db/conn')
 
-const compromisso =  db.define('compromisso', {
-    titulo: {
+const exercicio =  db.define('exercicio', {
+    nome: {
         type: DataTypes.STRING,
         allowNull: false
     },
-    data: {
-        type: DataTypes.DATEONLY
+    grupo: {
+        type: DataTypes.STRING
         
-    },
-    hora: {
-        type: DataTypes.TIME
     },
     userId: {
         type: DataTypes.INTEGER,
