@@ -7,14 +7,23 @@ const exercicio =  db.define('exercicio', {
         allowNull: false
     },
     grupo: {
-        type: DataTypes.STRING
+        type: DataTypes.ENUM('peito', 'costa', 'perna', 'braco'),// permite adicionar apenas esses nomes 
+        allowNull: false
         
     },
     userId: {
         type: DataTypes.INTEGER,
         allowNull: false
     }
+},
+{
+    indexes: [     // não permite o mesmo nome de exercício duas vezes para o mesmo usuário
+        {
+            unique: true,
+            fields: ['nome', 'userId']
+        }
+    ]
     
 })
 
-module.exports = compromisso
+module.exports = exercicio
