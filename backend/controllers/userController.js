@@ -47,7 +47,9 @@ module.exports = class userController{
         console.log(error)
         res.status(500).json({message: 'Erro ao tentar registrar.'})
     }
+    
     }
+    
    
 }
 
