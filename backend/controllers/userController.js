@@ -1,5 +1,6 @@
 const user =  require('../models/user')
-const bcrypt = require('becrypt')
+const bcrypt = require('bcrypt')
+
 module.exports = class userController{
     static async registro(req,res) {
         const { nome, email, senha, confirmacao } = req.body
@@ -26,11 +27,21 @@ module.exports = class userController{
         }
 
         const userExiste = await user.findOne({where: {email: email}})
-        if(!userExiste){
+        if(userExiste){
             res.status(422).json({message: 'E-mail já cadastrado, por favor utilize outro e-mail.'})
             return
+
         }
+        //hasheando a senha com bcrypt
+        const salt = await bcrypt.genSalt(12)
+        const senhaHash = await bcrypt.hash(senha, salt)
 
-
+        await user.create({
+            nome,
+            email,
+            senha: senhaHash
+        })
+        res.status(201).json({message: 'Usuário criado.'})
     }
+
 }
