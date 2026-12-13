@@ -25,7 +25,7 @@ module.exports = class userController{
             res.status(422).json({message: 'A senha e a confirmação precisam ser iguais.'})
             return
         }
-
+    try{
         const userExiste = await user.findOne({where: {email: email}})
         if(userExiste){
             res.status(422).json({message: 'E-mail já cadastrado, por favor utilize outro e-mail.'})
@@ -42,6 +42,12 @@ module.exports = class userController{
             senha: senhaHash
         })
         res.status(201).json({message: 'Usuário criado.'})
-    }
 
+    }catch(error){
+        console.log(error)
+        res.status(500).json({message: 'Erro ao tentar registrar.'})
+    }
+    }
+   
 }
+
