@@ -47,7 +47,31 @@ module.exports = class userController{
         console.log(error)
         res.status(500).json({message: 'Erro ao tentar registrar.'})
     }
-    
+
+    }
+    static async login(req,res){
+        const {senha, email} = req.body
+         
+        if(!senha || !email){
+            res.status(422).json({message: 'Senha ou email vazios, tente novamente.'})
+            return
+        }
+        try {
+            const userExiste = await user.findOne({where: {email: email}})
+            if(!userExiste){
+                res.status(422).json({message: 'Usuário não encontrado.'})
+                return
+            }
+            const checkSenha = await bcrypt.compare(senha, userExiste.senha)//comparando a senha com hash
+            if(!checkSenha){
+                res.status(422).json({message: 'Usuário ou senha incorreto.'})
+                return
+            }
+
+        } catch (error) {
+            
+        }
+        
     }
     
    
