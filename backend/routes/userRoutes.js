@@ -3,5 +3,6 @@ const userController = require('../controllers/userController')
 const app = require('../app')
 
 router.post('/registro', userController.registro)
+router.post('/login', userController.login)
 
 module.exports = router

@@ -1,5 +1,6 @@
 const user =  require('../models/user')
 const bcrypt = require('bcrypt')
+const jwt = require('jsonwebtoken')
 
 module.exports = class userController{
     static async registro(req,res) {
@@ -59,17 +60,24 @@ module.exports = class userController{
         try {
             const userExiste = await user.findOne({where: {email: email}})
             if(!userExiste){
-                res.status(422).json({message: 'Usuário não encontrado.'})
+                res.status(422).json({message: 'Usuário não encontrado ou senha incorreta.'})
                 return
             }
-            const checkSenha = await bcrypt.compare(senha, userExiste.senha)//comparando a senha com hash
+            const checkSenha = await bcrypt.compare(senha, userExiste.senha)//comparando a senha com o hash do banco
             if(!checkSenha){
-                res.status(422).json({message: 'Usuário ou senha incorreto.'})
+                res.status(422).json({message: 'Usuário não encontrado ou senha incorreta.'})
                 return
             }
 
-        } catch (error) {
+            const token = jwt.sign({
+                id: userExiste.id
+            }, process.env.JWT_SECRET, {expiresIn: '4h'})
+
+            res.status(200).json({message: 'Você está conectado.', token, id: userExiste.id})
             
+        } catch (error) {
+            console.log(error)
+            res.status(500).json({message: 'Erro ao tentar logar.'})
         }
         
     }
