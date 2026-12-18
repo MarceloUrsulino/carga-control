@@ -1,0 +1,8 @@
+const router = require('express').Router()
+const exercicioController = require('../controllers/exercicioController')
+const checkToken = require('../middleware/checkToken')
+
+
+router.post('/', checkToken, exercicioController.criar)
+
+module.exports = router

@@ -1,9 +1,12 @@
 const express = require('express')
-const routes = require('./routes/userRoutes')
+const userRoutes = require('./routes/userRoutes')
+const exercicioRoutes = require('./routes/exercicioRoutes')
 const app = express()
 app.use(express.json())
 
-app.use('/user', (routes))
+app.use('/user', (userRoutes))
+app.use('/exercicio', (exercicioRoutes))
+
 
 
 

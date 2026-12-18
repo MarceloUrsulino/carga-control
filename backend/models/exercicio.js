@@ -7,7 +7,7 @@ const exercicio =  db.define('exercicio', {
         allowNull: false
     },
     grupo: {
-        type: DataTypes.ENUM('peito', 'costa', 'perna', 'braco'),// permite adicionar apenas esses nomes 
+        type: DataTypes.ENUM('peito', 'costa', 'perna', 'braco',), // permite adicionar apenas esses nomes 
         allowNull: false
         
     },
