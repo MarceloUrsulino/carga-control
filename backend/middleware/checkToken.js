@@ -17,11 +17,11 @@ const checkToken = (req,res, next) => {
        
     } catch (error) {
 
-        if(err.name === 'TokenExpiredError'){
+        if(error.name === 'TokenExpiredError'){
             res.status(401).json({message: 'Token expirado.'})
             return
         }else{
-            res.status(401).json({message: 'Token iválido.'})
+            res.status(401).json({message: 'Token inválido.'})
             return
         }
     }

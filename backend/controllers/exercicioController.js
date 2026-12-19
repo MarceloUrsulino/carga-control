@@ -1,4 +1,5 @@
 const user = require('../models/exercicio')
+const exercicio = require('../models/exercicio')
 
 module.exports = class exercicioController {
     static async criar(req,res){
@@ -14,7 +15,7 @@ module.exports = class exercicioController {
             return
         }
 
-        const grupoMinusculo = grupo.toLowerCase()
+        const grupoMinusculo = grupo.toLowerCase() //converte tudo que o user mandar para minúsculo
 
         try {
 
@@ -26,6 +27,11 @@ module.exports = class exercicioController {
             res.status(201).json({message: 'criado com sucesso.'})  
 
         } catch (error) {
+
+            if(error.name === 'SequelizeUniqueConstraintError'){
+                res.status(409).json({message: 'Você já tem esse exercício cadastrado.'})
+                return
+            }
             console.log(error)
             res.status(500).json({message: 'Erro ao tentar criar exercício.'})
         }

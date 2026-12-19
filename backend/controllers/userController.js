@@ -71,7 +71,7 @@ module.exports = class userController{
 
             const token = jwt.sign({
                 id: userExiste.id
-            }, process.env.JWT_SECRET, {expiresIn: '4h'})
+            }, process.env.JWT_SECRET, {expiresIn: '4h'}) 
 
             res.status(200).json({message: 'Você está conectado.', token, id: userExiste.id})
             
@@ -80,8 +80,7 @@ module.exports = class userController{
             res.status(500).json({message: 'Erro ao tentar logar.'})
         }
         
-    }
-    
+    } 
    
 }
 
