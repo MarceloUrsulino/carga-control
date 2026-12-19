@@ -17,7 +17,7 @@ module.exports = class exercicioController {
 
         const grupoMinusculo = grupo.toLowerCase() //converte tudo que o user mandar para minúsculo
 
-        //Trata erro se o user mandar um grupo que não existe no banco
+        //Trata erro se o user mandar um grupo que não existe na tabela EXERCICIO coluna grupo
         const checkGrupo = ['peito', 'costa', 'perna', 'braco', 'ombro']
         
         if(!checkGrupo.includes(grupoMinusculo)){
@@ -43,7 +43,21 @@ module.exports = class exercicioController {
             console.log(error)
             res.status(500).json({message: 'Erro ao tentar criar exercício.'})
         }
+    }
 
+    static async listar(req,res){
+
+        try {
+
+            const listarExercicios = await exercicio.findAll({where: {userId: req.user.id}})
+            res.status(200).json(listarExercicios)
+
+        } catch (error) {
+
+            console.log(error)
+            res.status(500).json({message: 'Erro ao tentar listar exercícios.'})
+
+        }
     }
 
 }
