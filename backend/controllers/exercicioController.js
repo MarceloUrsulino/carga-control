@@ -17,6 +17,14 @@ module.exports = class exercicioController {
 
         const grupoMinusculo = grupo.toLowerCase() //converte tudo que o user mandar para minúsculo
 
+        //Trata erro se o user mandar um grupo que não existe no banco
+        const checkGrupo = ['peito', 'costa', 'perna', 'braco', 'ombro']
+        
+        if(!checkGrupo.includes(grupoMinusculo)){
+            res.status(422).json({message: 'Esse grupo muscular é inválido.'})
+            return
+        }
+    
         try {
 
             await exercicio.create({
