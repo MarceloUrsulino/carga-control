@@ -1,3 +1,4 @@
+const { trace } = require('../app')
 const exercicio = require('../models/exercicio')
 
 // grupos musculares aceitos (mesmos valores do ENUM do model exercicio)
@@ -103,6 +104,25 @@ module.exports = class exercicioController {
             console.log(error)
             res.status(500).json({message: 'Erro ao tentar atualizar'})
            
+        }
+
+    }
+
+    static async deletar(req,res){
+        const {id} = req.params
+
+        try {
+            
+            const deletarExer = await exercicio.destroy({where: {id, userId: req.user.id}})
+            if(deletarExer === 0){
+                res.status(404).json({message: 'Exercício não encontrado.'})
+                return
+            }
+            res.status(200).json({message: 'Exercício deletado com sucesso.'})
+
+        } catch (error) {
+            console.log(error)
+            res.status(500).json({message: 'Erro ao tentar deletar exercício.'})
         }
 
     }
