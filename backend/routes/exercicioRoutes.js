@@ -5,5 +5,7 @@ const checkToken = require('../middleware/checkToken')
 
 router.post('/', checkToken, exercicioController.criar)
 router.get('/', checkToken, exercicioController.listar)
+router.patch('/:id', checkToken, exercicioController.atualizar)
+
 
 module.exports = router
