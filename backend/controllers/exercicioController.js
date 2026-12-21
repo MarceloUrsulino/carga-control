@@ -1,4 +1,4 @@
-const { trace } = require('../app')
+
 const exercicio = require('../models/exercicio')
 
 // grupos musculares aceitos (mesmos valores do ENUM do model exercicio)

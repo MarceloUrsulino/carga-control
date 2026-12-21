@@ -1,0 +1,43 @@
+const exercicio = require('../models/exercicio')
+const registro = require('../models/registro')
+
+module.exports = class registroController{
+    static async criar(req,res){
+        const {pesoMax, repeticoes, exercicioId} = req.body
+
+        if(!pesoMax || !repeticoes || !exercicioId){
+            res.status(422).json({message: 'Peso, repetições ou exercício vazio.'})
+            return
+        }
+
+        if(pesoMax < 0 || repeticoes < 0 ){
+            res.status(422).json({message: 'Peso ou repetições inválido.'})
+            return
+        }
+
+        try {
+            const chekDono = await exercicio.findOne({where: { id: exercicioId,userId: req.user.id}})
+            if(!chekDono){
+                res.status(404).json({message: 'Exercício não encontrado.'})
+                return
+            }
+
+            await registro.create({
+                pesoMax,
+                repeticoes,
+                exercicioId,
+                userId: req.user.id
+            })
+            res.status(201).json({message: 'Registro criado com sucesso.'})
+
+        } catch (error) {
+            if(error.name === 'SequelizeUniqueConstraintError'){
+                res.status(409).json({message: 'Você já registrou esse exercício hoje.'})
+                return
+            }
+            console.log(error)
+            res.status(500).json({message: 'Erro ao tentar criar o registro.'})
+        }
+        
+    }
+}
