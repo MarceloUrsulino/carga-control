@@ -1,3 +1,4 @@
+
 const exercicio = require('../models/exercicio')
 const registro = require('../models/registro')
 
@@ -39,5 +40,22 @@ module.exports = class registroController{
             res.status(500).json({message: 'Erro ao tentar criar o registro.'})
         }
         
+    }
+
+    static async listar(req,res){
+
+        const {exercicioId} = req.query
+        const filtro = {userId: req.user.id}// filtro base: sempre só os registros do usuário logado
+
+        if(exercicioId){
+            filtro.exercicioId = exercicioId
+        }
+        try {
+            const listarRegistros = await registro.findAll({include: [{model: exercicio, attributes: ['nome', 'grupo']}], order: [[ 'data', 'DESC']], where: filtro})
+            res.status(200).json(listarRegistros)
+        } catch (error) {
+            console.log(error)
+            res.status(500).json({message: 'Erro ao tentar listar registros.'})
+        }
     }
 }
