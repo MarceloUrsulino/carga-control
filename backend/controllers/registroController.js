@@ -1,4 +1,5 @@
 
+const { where } = require('sequelize')
 const exercicio = require('../models/exercicio')
 const registro = require('../models/registro')
 
@@ -56,6 +57,25 @@ module.exports = class registroController{
         } catch (error) {
             console.log(error)
             res.status(500).json({message: 'Erro ao tentar listar registros.'})
+        }
+    }
+    static async ultimoRegistro(req,res){
+        const { exercicioId } = req.query
+        const filtro = {userId: req.user.id}
+
+        if(!exercicioId){
+            
+            res.status(422).json({message: 'Exercício vazio.'})
+            return
+        }
+        filtro.exercicioId = exercicioId
+        try {
+            const buscaUltimoExer = await registro.findOne({order: [['data', 'DESC']], where: filtro})
+            res.status(200).json(buscaUltimoExer)
+            
+        } catch (error) {
+            console.log(error)
+            res.status(500).json({message: 'Erro ao tentar buscar último registro.'})
         }
     }
 }
