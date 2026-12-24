@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12151A">
+<title>Carga Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#12151A; --card:#1C2128; --linha:#2E3744; --texto:#F2F4F7; --suave:#9AA4B2;
+  --acento:#C6F24E; --acento-tx:#12151A; --erro:#FF8A8A;
+  --larg:480px; /* largura máxima do conteúdo; cresce em telas maiores */
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--texto);font-family:Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+#app{max-width:var(--larg);margin:0 auto;min-height:100vh;min-height:100dvh;padding:20px 20px 110px}
+.titulo{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700}
+.suave{color:var(--suave)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.topo h1{font-size:26px}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--linha);background:transparent;cursor:pointer;font-weight:500}
+.btn:hover{background:var(--card)}
+.btn-pri{background:var(--acento);color:var(--acento-tx);border-color:var(--acento);font-weight:600}
+.btn-pri:hover{background:#d6f77a}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn-peq{min-height:44px;padding:0 14px;font-size:14px}
+input,select{width:100%;height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--linha);background:var(--card)}
+input::placeholder{color:var(--suave)}
+input:focus,select:focus,.btn:focus-visible,.card:focus-visible,.chip:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:500;color:#C9D1DB;margin-bottom:6px}
+.campo{margin-bottom:16px}
+.senha-wrap{position:relative}
+.senha-wrap input{padding-right:54px}
+.olho{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.olho:hover{background:#222a33}
+.olho:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
+.busca{position:relative;margin-bottom:14px}
+.busca svg{position:absolute;left:16px;top:16px}
+.busca input{padding-left:46px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--linha);background:transparent;cursor:pointer;font-size:14px;font-weight:500;color:#C9D1DB}
+.chip[aria-pressed="true"]{background:var(--acento);color:var(--acento-tx);border-color:var(--acento)}
+.lista{display:flex;flex-direction:column;gap:12px}
+.card{width:100%;text-align:left;border:0;background:var(--card);border-radius:16px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.card:hover{background:#222a33}
+.card-main{display:flex;flex-direction:column;gap:8px;min-width:0}
+.nome{font-size:17px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.tag{align-self:flex-start;font-size:12px;font-weight:500;color:var(--acento);border:1px solid #4A5A22;border-radius:999px;padding:3px 10px}
+.card-ref{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.kg{font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;font-weight:700;line-height:1}
+.sub{font-size:13px;color:var(--suave)}
+.vazio{padding:32px 8px;text-align:center;color:var(--suave);line-height:1.5}
+.fab{position:fixed;right:max(20px,calc(50% - var(--larg) / 2 + 20px));bottom:28px;height:56px;padding:0 22px;border-radius:999px;border:0;background:var(--acento);color:var(--acento-tx);font-weight:600;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.auth{max-width:420px;margin:0 auto;padding-top:clamp(24px,10vh,96px);display:flex;flex-direction:column;gap:28px}
+.auth-topo{text-align:center}
+.auth-topo svg{display:block;margin:0 auto}
+.btn-auth{display:block;width:100%;max-width:240px;margin:24px auto 0;min-height:46px}
+.estreito{max-width:640px;margin:0 auto}
+.auth h1{font-size:34px}
+.abas{display:flex;gap:8px}
+.abas .chip{flex:1;border-radius:12px}
+.ref{background:var(--card);border-radius:16px;padding:20px;margin:16px 0;display:flex;flex-direction:column;gap:6px}
+.ref .rotulo{font-size:13px;color:var(--suave)}
+.ref .kg{font-size:44px}
+.hist{margin-top:24px}
+.hist h2{font-size:16px;margin-bottom:10px;color:#C9D1DB}
+.linha-h{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--linha);font-size:15px}
+.fundo{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{width:100%;max-width:480px;max-height:92vh;overflow-y:auto;background:var(--bg);border:1px solid var(--linha);border-radius:20px 20px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+.sheet h2{font-size:20px;margin-bottom:16px}
+.acoes{display:flex;gap:10px;margin-top:8px}
+.acoes .btn{flex:1}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);max-width:90%;padding:12px 18px;border-radius:12px;background:var(--card);border:1px solid var(--linha);font-size:14px;z-index:20;display:none}
+#toast.erro{border-color:var(--erro);color:var(--erro)}
+.voltar{background:none;border:0;color:var(--suave);cursor:pointer;min-height:44px;padding:0;margin-bottom:8px;font-size:15px}
+@media (min-width:700px){
+  :root{--larg:760px}
+  #app{padding:32px 28px 120px}
+  .lista{display:grid;grid-template-columns:repeat(2,1fr)}
+  .fundo{align-items:center;padding:20px}
+  .sheet{border-radius:20px;max-width:460px}
+}
+@media (min-width:1024px){
+  :root{--larg:1040px}
+  .lista{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:360px){
+  #app{padding:16px 14px 110px}
+  .topo h1{font-size:22px}
+  .kg{font-size:24px}
+  .ref .kg{font-size:36px}
+  .card{padding:14px}
+  .auth h1{font-size:28px}
+}
+@media (max-height:480px){.auth{padding-top:16px}}
+@media (prefers-reduced-motion:no-preference){.card,.btn,.chip{transition:background .15s}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Ative o JavaScript para usar o Carga Control.</noscript>
+
+<script>
+// ===== configuração =====
+// endereço da API; quando fizer o deploy, troque pelo endereço público dela
+const API = 'http://localhost:3000';
+
+const GRUPOS = [['peito','Peito'],['costa','Costa'],['perna','Perna'],['braco','Braço'],['ombro','Ombro']];
+
+// ===== estado da tela =====
+const lsGet = k => { try { return localStorage.getItem(k) } catch { return null } };
+const lsSet = (k,v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k,v) } catch {} };
+
+const st = {
+  token: lsGet('token'),
+  view: 'auth',      // auth | home | detalhe
+  aba: 'entrar',     // entrar | criar
+  grupo: '',         // filtro do servidor
+  busca: '',         // filtro local por nome
+  exercicios: [],
+  registros: [],     // todos os registros do usuário, do mais novo pro mais antigo
+  atual: null,       // exercício aberto no detalhe
+  modal: null        // null | 'exercicio' | 'registro'
+};
+
+const $app = document.getElementById('app');
+
+// ===== utilitários =====
+// escapa texto vindo do usuário antes de colocar no HTML
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rotulo = g => (GRUPOS.find(x => x[0] === g) || [g, g])[1];
+// o banco devolve DECIMAL como texto ("50.00"); aqui vira número bonito
+const fmtKg = v => parseFloat(v).toLocaleString('pt-BR', {maximumFractionDigits: 2});
+// "2026-12-20" -> "20/12/2026" (sem criar Date, pra não deslocar o fuso)
+const fmtData = d => String(d).split('-').reverse().join('/');
+// o primeiro registro de cada exercício é o mais recente (a API já manda ordenado)
+const refDe = id => st.registros.find(r => r.exercicioId === id);
+
+let toastTimer;
+function toast(msg, erro) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = erro ? 'erro' : '';
+  el.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.style.display = 'none' }, 3500);
+}
+
+async function api(path, { method = 'GET', body } = {}) {
+  const headers = {};
+  if (body) headers['Content-Type'] = 'application/json';
+  if (st.token) headers.Authorization = 'Bearer ' + st.token;
+  let res;
+  try {
+    res = await fetch(API + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  } catch {
+    throw new Error('Não consegui falar com a API. Ela está rodando e com CORS liberado?');
+  }
+  let data = null;
+  try { data = await res.json(); } catch {}
+  if (!res.ok) {
+    // token vencido ou inválido: volta pro login
+    if (res.status === 401 && st.token) sair(false);
+    throw new Error((data && data.message) || 'Erro ' + res.status);
+  }
+  return data;
+}
+
+// ===== telas =====
+const iconeHalter = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#C6F24E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>';
+
+const svgOlho = c => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9AA4B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c}</svg>`;
+const iconeOlho = svgOlho('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
+const iconeOlhoRiscado = svgOlho('<path d="M17.94 17.94A10.9 10.9 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 4.06-5.06M9.9 5.24A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/><path d="M14.12 14.12A3 3 0 1 1 9.88 9.88"/>');
+
+// campo de senha com botão de mostrar/esconder
+const campoSenha = (id, texto, auto) => `<div class="campo"><label for="${id}">${texto}</label>
+  <div class="senha-wrap"><input id="${id}" type="password" autocomplete="${auto}">
+    <button type="button" class="olho" data-action="olho" data-valor="${id}" aria-label="Mostrar senha" aria-pressed="false">${iconeOlho}</button></div></div>`;
+
+function telaAuth() {
+  const criar = st.aba === 'criar';
+  return `<main class="auth">
+    <div class="auth-topo">${iconeHalter}<h1 class="titulo" style="margin-top:12px">Carga Control</h1></div>
+    <div class="abas" role="group" aria-label="Entrar ou criar conta">
+      <button class="chip" data-action="aba" data-valor="entrar" aria-pressed="${!criar}">Entrar</button>
+      <button class="chip" data-action="aba" data-valor="criar" aria-pressed="${criar}">Criar conta</button>
+    </div>
+    <form id="form-auth" novalidate>
+      ${criar ? `<div class="campo"><label for="nome">Nome</label><input id="nome" autocomplete="name"></div>` : ''}
+      <div class="campo"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+      ${campoSenha('senha', 'Senha', criar ? 'new-password' : 'current-password')}
+      ${criar ? campoSenha('confirmacao', 'Confirmar senha', 'new-password') : ''}
+      <button class="btn btn-pri btn-auth" type="submit">${criar ? 'Criar conta' : 'Entrar'}</button>
+    </form>
+  </main>`;
+}
+
+function telaHome() {
+  const chips = [['', 'Todos'], ...GRUPOS].map(([v, t]) =>
+    `<button class="chip" data-action="grupo" data-valor="${v}" aria-pressed="${st.grupo === v}">${t}</button>`).join('');
+  return `<main>
+    <div class="topo"><h1 class="titulo">Meus exercícios</h1>
+      <button class="btn btn-peq" data-action="sair">Sair</button></div>
+    <div class="busca">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA4B2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <label for="busca" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar exercício</label>
+      <input id="busca" type="search" placeholder="Buscar exercício" value="${esc(st.busca)}">
+    </div>
+    <div class="chips" role="group" aria-label="Filtrar por grupo muscular">${chips}</div>
+    <div class="lista" id="lista">${listaHtml()}</div>
+  </main>
+  <button class="fab" data-action="novoEx">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#12151A" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    Novo exercício</button>`;
+}
+
+function listaHtml() {
+  const q = st.busca.trim().toLowerCase();
+  const itens = st.exercicios.filter(e => e.nome.toLowerCase().includes(q));
+  if (!itens.length) {
+    return `<p class="vazio">${st.exercicios.length ? 'Nenhum exercício com esse nome.' : 'Nenhum exercício ainda. Toque em "Novo exercício" para começar.'}</p>`;
+  }
+  return itens.map(e => {
+    const r = refDe(e.id);
+    return `<button class="card" data-action="abrir" data-id="${e.id}">
+      <div class="card-main"><span class="nome">${esc(e.nome)}</span><span class="tag">${esc(rotulo(e.grupo))}</span></div>
+      <div class="card-ref">${r
+        ? `<span class="kg">${fmtKg(r.pesoMax)} kg</span><span class="sub">${r.repeticoes} reps · ${fmtData(r.data)}</span>`
+        : `<span class="sub">sem registro</span>`}</div>
+    </button>`;
+  }).join('');
+}
+
+function telaDetalhe() {
+  const e = st.atual;
+  const regs = st.registros.filter(r => r.exercicioId === e.id);
+  const r = regs[0];
+  return `<main class="estreito">
+    <button class="voltar" data-action="voltar">← Voltar</button>
+    <div class="topo"><div><h1 class="titulo" style="font-size:24px;overflow-wrap:anywhere">${esc(e.nome)}</h1>
+      <span class="tag" style="display:inline-block;margin-top:8px">${esc(rotulo(e.grupo))}</span></div></div>
+    <section class="ref" aria-label="Carga de referência">
+      <span class="rotulo">Quanto colocar hoje na barra</span>
+      ${r ? `<span class="kg">${fmtKg(r.pesoMax)} kg</span><span class="sub">${r.repeticoes} reps · último treino em ${fmtData(r.data)}</span>`
+          : `<span class="sub" style="font-size:15px">Ainda sem registros. Faça o primeiro!</span>`}
+    </section>
+    <button class="btn btn-pri" style="width:100%" data-action="novoReg">Novo registro</button>
+    <section class="hist"><h2>Histórico</h2>
+      ${regs.length ? regs.map(x => `<div class="linha-h"><span>${fmtData(x.data)}</span><span><strong>${fmtKg(x.pesoMax)} kg</strong> × ${x.repeticoes}</span></div>`).join('')
+        : '<p class="vazio" style="padding:16px 0">Nenhum registro ainda.</p>'}
+    </section>
+  </main>`;
+}
+
+function modalHtml() {
+  if (st.modal === 'exercicio') {
+    return `<div class="fundo" data-action="fundo"><div class="sheet" role="dialog" aria-modal="true" aria-label="Novo exercício">
+      <h2 class="titulo">Novo exercício</h2>
+      <form id="form-ex" novalidate>
+        <div class="campo"><label for="ex-nome">Nome</label><input id="ex-nome" placeholder="Ex.: Supino reto"></div>
+        <div class="campo"><label for="ex-grupo">Grupo muscular</label>
+          <select id="ex-grupo">${GRUPOS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></div>
+        <div class="acoes"><button type="button" class="btn" data-action="fechar">Cancelar</button>
+          <button class="btn btn-pri" type="submit">Salvar</button></div>
+      </form></div></div>`;
+  }
+  if (st.modal === 'registro') {
+    const r = refDe(st.atual.id);
+    return `<div class="fundo" data-action="fundo"><div class="sheet" role="dialog" aria-modal="true" aria-label="Novo registro">
+      <h2 class="titulo">Novo registro</h2>
+      <p class="suave" style="margin-bottom:16px;font-size:14px">${esc(st.atual.nome)} · um registro por dia</p>
+      <form id="form-reg" novalidate>
+        <div class="campo"><label for="reg-peso">Carga máxima (kg)</label>
+          <input id="reg-peso" inputmode="decimal" placeholder="${r ? fmtKg(r.pesoMax) : 'Ex.: 50'}"></div>
+        <div class="campo"><label for="reg-reps">Repetições</label>
+          <input id="reg-reps" inputmode="numeric" placeholder="${r ? r.repeticoes : 'Ex.: 8'}"></div>
+        <div class="acoes"><button type="button" class="btn" data-action="fechar">Cancelar</button>
+          <button class="btn btn-pri" type="submit">Salvar</button></div>
+      </form></div></div>`;
+  }
+  return '';
+}
+
+function render() {
+  const tela = st.view === 'auth' ? telaAuth() : st.view === 'home' ? telaHome() : telaDetalhe();
+  $app.innerHTML = tela + modalHtml();
+  const foco = $app.querySelector('.sheet input');
+  if (foco) foco.focus();
+}
+
+// ===== dados =====
+async function carregarHome() {
+  try {
+    const qs = st.grupo ? '?grupo=' + encodeURIComponent(st.grupo) : '';
+    // duas chamadas ao mesmo tempo: exercícios (filtrados) e todos os registros
+    const [ex, reg] = await Promise.all([api('/exercicio' + qs), api('/registro')]);
+    st.exercicios = ex;
+    st.registros = reg;
+    st.view = 'home';
+    render();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function recarregarRegistros() {
+  st.registros = await api('/registro');
+}
+
+function sair(avisar = true) {
+  st.token = null; lsSet('token', null);
+  st.view = 'auth'; st.aba = 'entrar'; st.modal = null; st.exercicios = []; st.registros = [];
+  render();
+  if (avisar) toast('Você saiu.');
+}
+
+// ===== eventos (um ouvinte só, por delegação) =====
+$app.addEventListener('click', e => {
+  const alvo = e.target.closest('[data-action]');
+  if (!alvo) return;
+  const { action, valor, id } = alvo.dataset;
+  // clicar fora da folha fecha o modal; clicar dentro dela não
+  if (action === 'fundo' && e.target !== alvo) return;
+
+  if (action === 'olho') {
+    const campo = document.getElementById(valor);
+    const mostrar = campo.type === 'password';
+    campo.type = mostrar ? 'text' : 'password';
+    alvo.innerHTML = mostrar ? iconeOlhoRiscado : iconeOlho;
+    alvo.setAttribute('aria-pressed', mostrar);
+    alvo.setAttribute('aria-label', mostrar ? 'Esconder senha' : 'Mostrar senha');
+  }
+  else if (action === 'aba') { st.aba = valor; render(); }
+  else if (action === 'sair') sair();
+  else if (action === 'grupo') { st.grupo = valor; carregarHome(); }
+  else if (action === 'abrir') { st.atual = st.exercicios.find(x => x.id === Number(id)); st.view = 'detalhe'; render(); window.scrollTo(0, 0); }
+  else if (action === 'voltar') { st.view = 'home'; render(); }
+  else if (action === 'novoEx') { st.modal = 'exercicio'; render(); }
+  else if (action === 'novoReg') { st.modal = 'registro'; render(); }
+  else if (action === 'fechar' || action === 'fundo') { st.modal = null; render(); }
+});
+
+// a busca filtra só a lista, sem redesenhar a tela (senão o campo perde o foco)
+$app.addEventListener('input', e => {
+  if (e.target.id === 'busca') {
+    st.busca = e.target.value;
+    document.getElementById('lista').innerHTML = listaHtml();
+  }
+});
+
+$app.addEventListener('submit', async e => {
+  e.preventDefault();
+  const botao = e.target.querySelector('[type=submit]');
+  const v = id => (document.getElementById(id)?.value ?? '').trim();
+  botao.disabled = true;
+  try {
+    if (e.target.id === 'form-auth') {
+      if (st.aba === 'criar') {
+        await api('/user/registro', { method: 'POST', body: { nome: v('nome'), email: v('email'), senha: v('senha'), confirmacao: v('confirmacao') } });
+        st.aba = 'entrar'; render(); toast('Conta criada. Agora é só entrar.');
+      } else {
+        const d = await api('/user/login', { method: 'POST', body: { email: v('email'), senha: v('senha') } });
+        st.token = d.token; lsSet('token', d.token);
+        await carregarHome();
+      }
+    } else if (e.target.id === 'form-ex') {
+      await api('/exercicio', { method: 'POST', body: { nome: v('ex-nome'), grupo: v('ex-grupo') } });
+      st.modal = null; toast('Exercício criado.');
+      await carregarHome();
+    } else if (e.target.id === 'form-reg') {
+      const peso = Number(v('reg-peso').replace(',', '.'));
+      const reps = Number(v('reg-reps'));
+      await api('/registro', { method: 'POST', body: { exercicioId: st.atual.id, pesoMax: peso, repeticoes: reps } });
+      await recarregarRegistros();
+      st.modal = null; render(); toast('Registro salvo.');
+    }
+  } catch (err) {
+    toast(err.message, true);
+    botao.disabled = false;
+  }
+});
+
+// ===== início =====
+if (st.token) carregarHome(); else render();
+</script>
+</body>
+</html>
