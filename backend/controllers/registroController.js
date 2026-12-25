@@ -78,4 +78,35 @@ module.exports = class registroController{
             res.status(500).json({message: 'Erro ao tentar buscar último registro.'})
         }
     }
+
+    static async atualizar(req,res){
+        const {pesoMax, repeticoes} = req.body
+        const {id} = req.params
+
+        if(!pesoMax && !repeticoes){
+            res.status(422).json({message: 'Peso ou repetições vazios, tente novamente.'})
+            return
+        }
+        if(pesoMax < 0 || repeticoes < 0){
+            res.status(422).json({message: 'Peso ou repetições inválidos.'})
+            return
+        }
+
+        const dados = {pesoMax, repeticoes}
+        
+        try {
+            const [linhas] = await registro.update(dados, {where: {id, userId: req.user.id}})
+            if(linhas === 0){
+                res.status(404).json({message: 'Registro não encontrado.'})
+                return
+            }
+            res.status(200).json({message: 'Registro atualizado.'})
+
+        } catch (error) {
+
+            console.log(error)
+            res.status(500).json({message: 'Erro ao tentar atualizar registro.'})
+        }
+       
+    }
 }
