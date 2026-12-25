@@ -8,5 +8,8 @@ exercicio.belongsTo(user, {foreignKey: 'userId'}) //um exercício pertence a um 
 registro.belongsTo(user, {foreignKey: 'userId'})// um registro pertence a um usuário
 user.hasMany(registro, {foreignKey: 'userId'})// um usuário tem muitos registros
 
-exercicio.hasMany(registro, {foreignKey: 'exercicioId'}) // um exercício tem muitos registros
-registro.belongsTo(exercicio, {foreignKey: 'exercicioId'})// um registro perence a um exercício
+exercicio.hasMany(registro, {onDelete: 'CASCADE', foreignKey: 'exercicioId'}) // um exercício tem muitos registros
+registro.belongsTo(exercicio, {onDelete: 'CASCADE',foreignKey: 'exercicioId'})// um registro perence a um exercício
+
+// onDelete CASCADE: ao apagar um exercício, o banco apaga junto todos os registros dele
+
