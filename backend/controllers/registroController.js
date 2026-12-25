@@ -109,4 +109,22 @@ module.exports = class registroController{
         }
        
     }
+
+    static async deletar(req,res){
+        const {id} = req.params
+
+        try {
+            const deletarReg = await registro.destroy({where: {id, userId: req.user.id}})
+            if(deletarReg === 0){
+                res.status(404).json({message: 'Registro não encontrado.'})
+                return
+            }
+            res.status(200).json({message: 'Registro deletado com sucesso.'})
+            
+        } catch (error) {
+            console.log(error)
+            res.status(500).json({message: 'Erro ao tentar deletar registro.'})
+        }
+    }
+    
 }
