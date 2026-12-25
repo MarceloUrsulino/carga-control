@@ -75,6 +75,9 @@ label{display:block;font-size:14px;font-weight:500;color:#C9D1DB;margin-bottom:6
 .hist h2{font-size:16px;margin-bottom:10px;color:#C9D1DB}
 .linha-h{display:flex;align-items:center;gap:8px;padding:4px 0 4px;border-bottom:1px solid var(--linha);font-size:15px}
 .linha-h .val{margin-left:auto;text-align:right}
+.btn-perigo{width:100%;margin-top:12px;border-color:#6B3434;color:var(--erro)}
+.btn-perigo:hover{background:#2A1B1E}
+.btn-perigo[disabled]{opacity:.6}
 .lapis{width:44px;height:44px;border:0;background:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .lapis:hover{background:#222a33}
 .lapis:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
@@ -143,7 +146,8 @@ const st = {
   registros: [],     // todos os registros do usuário, do mais novo pro mais antigo
   atual: null,       // exercício aberto no detalhe
   modal: null,       // null | 'exercicio' | 'registro'
-  editando: null     // registro que está sendo editado (null = criando um novo)
+  editando: null,    // registro que está sendo editado (null = criando um novo)
+  editandoEx: false  // true = a janela de exercício está editando o exercício aberto
 };
 
 const $app = document.getElementById('app');
@@ -282,7 +286,8 @@ function telaDetalhe() {
     <button class="voltar" data-action="voltar">← Voltar</button>
     <div class="topo" style="flex-wrap:nowrap;justify-content:flex-start;gap:14px">${avatar(e.grupo, 'av-g')}
       <div style="min-width:0"><h1 class="titulo" style="font-size:24px;overflow-wrap:break-word">${esc(e.nome)}</h1>
-      <span class="tag" style="display:inline-block;margin-top:8px">${esc(rotulo(e.grupo))}</span></div></div>
+      <span class="tag" style="display:inline-block;margin-top:8px">${esc(rotulo(e.grupo))}</span></div>
+      <button class="lapis" style="margin-left:auto" data-action="editarEx" aria-label="Editar nome e grupo do exercício">${iconeLapis}</button></div>
     <section class="ref" aria-label="Carga de referência">
       <span class="rotulo">Quanto colocar hoje na barra</span>
       ${r ? `<span class="kg">${fmtKg(r.pesoMax)} kg</span><span class="sub">${r.repeticoes} reps · último treino em ${fmtData(r.data)}</span>`
@@ -299,14 +304,17 @@ function telaDetalhe() {
 
 function modalHtml() {
   if (st.modal === 'exercicio') {
-    return `<div class="fundo" data-action="fundo"><div class="sheet" role="dialog" aria-modal="true" aria-label="Novo exercício">
-      <h2 class="titulo">Novo exercício</h2>
+    const ed = st.editandoEx ? st.atual : null;
+    const titulo = ed ? 'Editar exercício' : 'Novo exercício';
+    return `<div class="fundo" data-action="fundo"><div class="sheet" role="dialog" aria-modal="true" aria-label="${titulo}">
+      <h2 class="titulo">${titulo}</h2>
       <form id="form-ex" novalidate>
-        <div class="campo"><label for="ex-nome">Nome</label><input id="ex-nome" placeholder="Ex.: Supino reto"></div>
+        <div class="campo"><label for="ex-nome">Nome</label><input id="ex-nome" value="${ed ? esc(ed.nome) : ''}" placeholder="Ex.: Supino reto"></div>
         <div class="campo"><label for="ex-grupo">Grupo muscular</label>
-          <select id="ex-grupo">${GRUPOS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></div>
+          <select id="ex-grupo">${GRUPOS.map(([v, t]) => `<option value="${v}"${ed && ed.grupo === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
         <div class="acoes"><button type="button" class="btn" data-action="fechar">Cancelar</button>
           <button class="btn btn-pri" type="submit">Salvar</button></div>
+        ${ed ? '<button type="button" class="btn btn-perigo" data-action="apagarEx">Excluir exercício</button>' : ''}
       </form></div></div>`;
   }
   if (st.modal === 'registro') {
@@ -325,6 +333,7 @@ function modalHtml() {
           <input id="reg-reps" inputmode="numeric" value="${ed ? ed.repeticoes : ''}" placeholder="${r ? r.repeticoes : 'Ex.: 8'}"></div>
         <div class="acoes"><button type="button" class="btn" data-action="fechar">Cancelar</button>
           <button class="btn btn-pri" type="submit">Salvar</button></div>
+        ${ed ? '<button type="button" class="btn btn-perigo" data-action="apagarReg">Excluir registro</button>' : ''}
       </form></div></div>`;
   }
   return '';
@@ -354,9 +363,45 @@ async function recarregarRegistros() {
   st.registros = await api('/registro');
 }
 
+// apagar com confirmação em 2 toques (o 1º só pede confirmação; não perde o que foi digitado)
+async function apagar(tipo, botao) {
+  if (!botao.dataset.confirmar) {
+    botao.dataset.texto = botao.textContent;
+    botao.dataset.confirmar = '1';
+    botao.textContent = 'Toque de novo para apagar';
+    setTimeout(() => { if (botao.isConnected && !botao.disabled) restaurar(botao); }, 4000);
+    return;
+  }
+  botao.disabled = true;
+  try {
+    if (tipo === 'ex') {
+      const id = st.atual.id;
+      await api('/exercicio/' + id, { method: 'DELETE' });
+      st.exercicios = st.exercicios.filter(x => x.id !== id);
+      st.registros = st.registros.filter(r => r.exercicioId !== id);
+      st.atual = null; st.view = 'home'; st.modal = null; st.editandoEx = false;
+      render(); toast('Exercício apagado.');
+    } else {
+      await api('/registro/' + st.editando.id, { method: 'DELETE' });
+      await recarregarRegistros();
+      st.modal = null; st.editando = null;
+      render(); toast('Registro apagado.');
+    }
+  } catch (err) {
+    // 500 ao apagar exercício costuma ser a chave estrangeira (ele ainda tem registros)
+    toast(err.status === 500 && tipo === 'ex' ? 'Não consegui apagar. Se ele tem registros, a API precisa permitir apagar junto.' : err.message, true);
+    botao.disabled = false;
+    restaurar(botao);
+  }
+}
+function restaurar(botao) {
+  botao.textContent = botao.dataset.texto;
+  delete botao.dataset.confirmar;
+}
+
 function sair(avisar = true) {
   st.token = null; lsSet('token', null);
-  st.view = 'auth'; st.aba = 'entrar'; st.modal = null; st.exercicios = []; st.registros = []; st.editando = null;
+  st.view = 'auth'; st.aba = 'entrar'; st.modal = null; st.exercicios = []; st.registros = []; st.editando = null; st.editandoEx = false;
   render();
   if (avisar) toast('Você saiu.');
 }
@@ -382,10 +427,13 @@ $app.addEventListener('click', e => {
   else if (action === 'grupo') { st.grupo = valor; carregarHome(); }
   else if (action === 'abrir') { st.atual = st.exercicios.find(x => x.id === Number(id)); st.view = 'detalhe'; render(); window.scrollTo(0, 0); }
   else if (action === 'voltar') { st.view = 'home'; render(); }
-  else if (action === 'novoEx') { st.modal = 'exercicio'; render(); }
+  else if (action === 'novoEx') { st.editandoEx = false; st.modal = 'exercicio'; render(); }
+  else if (action === 'editarEx') { st.editandoEx = true; st.modal = 'exercicio'; render(); }
   else if (action === 'novoReg') { st.editando = null; st.modal = 'registro'; render(); }
   else if (action === 'editar') { st.editando = st.registros.find(x => x.id === Number(id)) || null; st.modal = 'registro'; render(); }
-  else if (action === 'fechar' || action === 'fundo') { st.modal = null; st.editando = null; render(); }
+  else if (action === 'apagarEx') apagar('ex', alvo);
+  else if (action === 'apagarReg') apagar('reg', alvo);
+  else if (action === 'fechar' || action === 'fundo') { st.modal = null; st.editando = null; st.editandoEx = false; render(); }
 });
 
 // a busca filtra só a lista, sem redesenhar a tela (senão o campo perde o foco)
@@ -412,9 +460,25 @@ $app.addEventListener('submit', async e => {
         await carregarHome();
       }
     } else if (e.target.id === 'form-ex') {
-      await api('/exercicio', { method: 'POST', body: { nome: v('ex-nome'), grupo: v('ex-grupo') } });
-      st.modal = null; toast('Exercício criado.');
-      await carregarHome();
+      if (!v('ex-nome')) {
+        toast('Informe o nome do exercício.', true);
+        botao.disabled = false;
+        return;
+      }
+      if (st.editandoEx) {
+        const novo = { nome: v('ex-nome'), grupo: v('ex-grupo') };
+        await api('/exercicio/' + st.atual.id, { method: 'PATCH', body: novo });
+        // atualiza o exercício aberto e o da lista, sem precisar recarregar tudo
+        Object.assign(st.atual, novo);
+        const naLista = st.exercicios.find(x => x.id === st.atual.id);
+        if (naLista) Object.assign(naLista, novo);
+        st.modal = null; st.editandoEx = false; render();
+        toast('Exercício atualizado.');
+      } else {
+        await api('/exercicio', { method: 'POST', body: { nome: v('ex-nome'), grupo: v('ex-grupo') } });
+        st.modal = null; toast('Exercício criado.');
+        await carregarHome();
+      }
     } else if (e.target.id === 'form-reg') {
       const peso = Number(v('reg-peso').replace(',', '.'));
       const reps = Number(v('reg-reps'));
