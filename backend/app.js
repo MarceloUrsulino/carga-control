@@ -12,7 +12,7 @@ app.set('trust proxy', 1)// confia no proxy do servidor (1 nível) para o rate l
 app.use(express.json())
 app.use(cors())
 
-app.use(express.static(path.join(__dirname, '..', 'frontend')))// serve a página (pasta frontend) pela própria API, assim a página e a API ficam no mesmo endereço
+app.use(express.static(path.join(__dirname, 'frontend')))// serve a página (pasta frontend) pela própria API, assim a página e a API ficam no mesmo endereço
 
 app.use('/user', (userRoutes))
 app.use('/exercicio', (exercicioRoutes))
