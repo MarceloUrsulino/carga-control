@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12151A">
 <title>Carga Control</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
@@ -127,8 +128,10 @@ label{display:block;font-size:14px;font-weight:500;color:#C9D1DB;margin-bottom:6
 
 <script>
 // ===== configuração =====
-// endereço da API; quando fizer o deploy, troque pelo endereço público dela
-const API = 'http://localhost:3000';
+// endereço da API:
+// - aberta pela própria API (localhost:3000 ou o endereço público): mesma origem, então ''
+// - aberta por outro servidor local (ex.: serve na porta 5500): aponta para a API em localhost:3000
+const API = (location.hostname === 'localhost' && location.port !== '3000') ? 'http://localhost:3000' : '';
 
 const GRUPOS = [['peito','Peito'],['costa','Costa'],['perna','Perna'],['braco','Braço'],['ombro','Ombro']];
 
