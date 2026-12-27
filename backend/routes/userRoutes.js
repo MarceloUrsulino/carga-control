@@ -4,7 +4,7 @@ const checkToken = require('../middleware/checkToken')
 const rateLimiter = require('../middleware/rateLimit')
 
 
-router.post('/registro', rateLimiter, userController.registro)
+//router.post('/registro', rateLimiter, userController.registro)
 router.post('/login', rateLimiter, userController.login)
 
 
