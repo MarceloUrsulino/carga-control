@@ -200,12 +200,14 @@ async function api(path, { method = 'GET', body } = {}) {
   let data = null;
   try { data = await res.json(); } catch {}
   if (!res.ok) {
-    // token vencido ou inválido: volta pro login
-    if (res.status === 401 && st.token) sair(false);
+    // token vencido ou inválido: volta pro login, com um aviso simples (sem falar de token)
+    const sessaoVencida = res.status === 401 && st.token;
+    if (sessaoVencida) sair(false);
     // a API pode mandar a mensagem em campos diferentes (message, error...); se não mandar nada, usa um texto padrão pelo status
     const padrao = { 401: 'Sessão expirada ou dados inválidos. Entre de novo.', 404: 'Não encontrado.', 409: 'Esse registro já existe.', 422: 'Confira os dados informados.', 429: 'Muitas tentativas. Tente novamente mais tarde.', 500: 'Erro no servidor. Tente de novo.' };
     const texto = data && (data.message || data.error || data.erro || data.msg);
-    const erro = new Error((typeof texto === 'string' && texto) || padrao[res.status] || 'Erro ' + res.status);
+    const msg = sessaoVencida ? 'Entre novamente para continuar.' : ((typeof texto === 'string' && texto) || padrao[res.status] || 'Erro ' + res.status);
+    const erro = new Error(msg);
     erro.status = res.status;
     throw erro;
   }
@@ -292,7 +294,7 @@ function telaDetalhe() {
       <span class="tag" style="display:inline-block;margin-top:8px">${esc(rotulo(e.grupo))}</span></div>
       <button class="lapis" style="margin-left:auto" data-action="editarEx" aria-label="Editar nome e grupo do exercício">${iconeLapis}</button></div>
     <section class="ref" aria-label="Carga de referência">
-      <span class="rotulo">Quanto colocar hoje na barra</span>
+      
       ${r ? `<span class="kg">${fmtKg(r.pesoMax)} kg</span><span class="sub">${r.repeticoes} reps · último treino em ${fmtData(r.data)}</span>`
           : `<span class="sub" style="font-size:15px">Ainda sem registros. Faça o primeiro!</span>`}
     </section>
