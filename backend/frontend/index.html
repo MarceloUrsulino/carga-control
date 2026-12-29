@@ -14,117 +14,160 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <style>
 :root{
   --bg:#12151A; --card:#1C2128; --linha:#2E3744; --texto:#F2F4F7; --suave:#9AA4B2;
   --acento:#C6F24E; --acento-tx:#12151A; --erro:#FF8A8A;
-  --larg:480px; /* largura máxima do conteúdo; cresce em telas maiores */
+  --larg:520px; /* largura máxima do conteúdo; cresce um pouco em telas maiores */
+  --disp:'Archivo Black','Arial Black',Impact,sans-serif;
 }
 *{box-sizing:border-box}
 html{color-scheme:dark;min-height:100%}
-html,body{margin:0;background:var(--bg);color:var(--texto);font-family:Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--texto);font-family:'Source Sans 3',system-ui,sans-serif;font-size:16px;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
 button,input,select{font:inherit;color:inherit}
 h1,h2,h3,p{margin:0}
-#app{max-width:var(--larg);margin:0 auto;min-height:100vh;min-height:100dvh;padding:20px max(20px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
-.titulo{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700}
+#app{max-width:var(--larg);margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(18px + env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) calc(130px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+.titulo{font-family:var(--disp);font-weight:400;letter-spacing:-.02em}
 .suave{color:var(--suave)}
-.topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.topo h1{font-size:26px}
-.btn{min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--linha);background:transparent;cursor:pointer;font-weight:500}
+.rot{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);font-weight:500}
+
+/* topo e títulos */
+.topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.marca{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
+.link{min-height:44px;padding:0 2px;background:none;border:0;color:var(--suave);cursor:pointer;font-size:14px;text-decoration:underline;text-decoration-color:var(--linha);text-underline-offset:6px}
+.link:hover{color:var(--texto)}
+.link:focus-visible,.voltar:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.tit{font-size:34px;line-height:1.05;margin:0 0 18px}
+
+/* botões e campos */
+.btn{min-height:48px;padding:0 20px;border-radius:6px;border:1px solid var(--linha);background:transparent;cursor:pointer;font-weight:600}
 .btn:hover{background:var(--card)}
-.btn-pri{background:var(--acento);color:var(--acento-tx);border-color:var(--acento);font-weight:600}
+.btn-pri{background:var(--acento);color:var(--acento-tx);border-color:var(--acento)}
 .btn-pri:hover{background:#d6f77a}
 .btn[disabled]{opacity:.6;cursor:wait}
-.btn-peq{min-height:44px;padding:0 14px;font-size:14px}
-input,select{width:100%;height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--linha);background:var(--card)}
+input,select{width:100%;height:52px;padding:0 14px;border-radius:6px;border:1px solid var(--linha);background:var(--card)}
 input::placeholder{color:var(--suave)}
-input:focus,select:focus,.btn:focus-visible,.card:focus-visible,.chip:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+input:focus,select:focus,.btn:focus-visible,.lin:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
 label{display:block;font-size:14px;font-weight:500;color:#C9D1DB;margin-bottom:6px}
 .campo{margin-bottom:16px}
 .senha-wrap{position:relative}
 .senha-wrap input{padding-right:54px}
-.olho{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.olho{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .olho:hover{background:#222a33}
 .olho:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
-.busca{position:relative;margin-bottom:14px}
-.busca svg{position:absolute;left:16px;top:16px}
-.busca input{padding-left:46px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.chip{height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--linha);background:transparent;cursor:pointer;font-size:14px;font-weight:500;color:#C9D1DB}
-.chip[aria-pressed="true"]{background:var(--acento);color:var(--acento-tx);border-color:var(--acento)}
-.lista{display:flex;flex-direction:column;gap:12px}
-.card{width:100%;text-align:left;border:0;background:var(--card);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;cursor:pointer;color:inherit}
-.card:hover{background:#222a33}
-.card-main{display:flex;flex-direction:column;gap:8px;min-width:0}
-.nome{font-size:17px;font-weight:600;line-height:1.2;overflow-wrap:break-word}
-.tag{align-self:flex-start;font-size:12px;font-weight:500;color:var(--c,var(--acento));border:1px solid color-mix(in srgb,var(--c,var(--acento)) 40%,transparent);border-radius:999px;padding:3px 10px}
-.av{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--c,var(--acento));background:color-mix(in srgb,var(--c,var(--acento)) 16%,transparent)}
+
+/* barra de ações fixa embaixo (no lugar do botão flutuante) */
+.rodape{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:28px max(22px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));background:linear-gradient(rgba(18,21,26,0),var(--bg) 45%);pointer-events:none}
+.rodape .btn{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:calc(var(--larg) - 44px);margin:0 auto;min-height:52px;font-size:16px}
+
+/* faixa "esta semana" */
+.semana{display:grid;grid-template-columns:auto repeat(7,1fr);align-items:end;gap:6px;padding:14px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);margin-bottom:12px}
+.semana .t{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);line-height:1.5;padding-right:12px}
+.semana .t b{display:block;font-family:var(--disp);font-weight:400;font-size:19px;letter-spacing:-.02em;color:var(--texto);text-transform:none;white-space:nowrap}
+.dia{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11px;color:var(--suave)}
+.dia i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--linha);display:block}
+.dia i.f{background:var(--acento);border-color:var(--acento)}
+.dia i.ho{border-color:var(--acento)}
+.dia i.f.ho{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--acento)}
+.dia.hj{color:var(--texto)}
+
+/* busca e abas de texto */
+.busca{position:relative;margin-bottom:6px}
+.busca svg{position:absolute;left:2px;top:14px}
+.busca input{height:48px;padding:0 0 0 32px;border:0;border-bottom:1px solid var(--linha);border-radius:0;background:transparent}
+.busca input:focus{outline:0;border-bottom-color:var(--acento)}
+.abas-t{display:flex;gap:22px;overflow-x:auto;border-bottom:1px solid var(--linha);scrollbar-width:none}
+.abas-t::-webkit-scrollbar{display:none}
+.aba{flex:0 0 auto;min-height:46px;padding:0;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--suave);font-weight:500;font-size:15px;cursor:pointer}
+.aba:hover{color:var(--texto)}
+.aba[aria-pressed="true"]{color:var(--texto);border-bottom-color:var(--acento)}
+.aba:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
+
+/* lista: linhas finas em vez de cartões */
+.cab{display:flex;justify-content:space-between;padding:16px 0 8px}
+.lista{display:flex;flex-direction:column;border-bottom:1px solid var(--linha)}
+.lin{width:100%;text-align:left;border:0;border-top:1px solid var(--linha);background:none;color:inherit;cursor:pointer;padding:13px 0;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center}
+.lin:hover{background:color-mix(in srgb,var(--card) 55%,transparent)}
+.lin:focus-visible{outline-offset:-2px}
+.av{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--c,var(--acento));background:color-mix(in srgb,var(--c,var(--acento)) 16%,transparent)}
 .av svg{width:58%;height:58%}
-.av-g{width:60px;height:60px;border-radius:16px}
-.card-ref{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
-.kg{font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;font-weight:700;line-height:1}
-.sub{font-size:13px;color:var(--suave)}
-.vazio{grid-column:1/-1;padding:32px 8px;text-align:center;color:var(--suave);line-height:1.5}
-.fab{position:fixed;right:max(20px,calc(50% - var(--larg) / 2 + 20px));bottom:calc(24px + env(safe-area-inset-bottom));max-width:calc(100% - 32px);height:56px;padding:0 22px;border-radius:999px;border:0;background:var(--acento);color:var(--acento-tx);font-weight:600;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.av-g{width:60px;height:60px;border-radius:10px}
+.nome{display:block;font-size:17px;font-weight:500;line-height:1.2;overflow-wrap:break-word}
+.meta{display:block;font-size:13px;color:var(--suave);margin-top:4px}
+.meta b{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;color:var(--c,var(--acento));margin-right:8px}
+.kg{text-align:right;line-height:1;white-space:nowrap}
+.kg .n{font-family:var(--disp);font-size:28px;letter-spacing:-.01em}
+.kg .u{font-size:12px;color:var(--suave);margin-left:3px}
+.vazio{padding:32px 8px;text-align:center;color:var(--suave);line-height:1.5}
+
+/* detalhe */
+.voltar{background:none;border:0;color:var(--suave);cursor:pointer;min-height:44px;padding:0;font-size:15px}
+.cab-d{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:4px}
+.cab-d h1{font-size:var(--t,26px);line-height:1.1;overflow-wrap:break-word;hyphens:auto}
+.grp{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--c,var(--acento));margin-top:7px}
+.grande{margin:26px 0 0}
+.grande .n{font-family:var(--disp);font-size:72px;line-height:1;letter-spacing:-.02em}
+.grande .u{font-size:22px;color:var(--suave);margin-left:8px}
+.grande .m{font-size:14px;color:var(--suave);margin-top:8px}
+.resumo{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);margin:22px 0 0}
+.resumo div{padding:14px 0 14px 14px;border-left:1px solid var(--linha)}
+.resumo div:first-child{border-left:0;padding-left:0}
+.resumo .rot{display:block;margin-bottom:6px}
+.resumo b{font-family:var(--disp);font-weight:400;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
+.resumo b u{text-decoration:none;font-family:'Source Sans 3',system-ui,sans-serif;font-size:12px;color:var(--suave);margin-left:3px;letter-spacing:0}
+.resumo b.v{color:var(--acento)}
+.painel{margin-top:22px}
+.grafico{display:block;width:100%;max-width:480px;height:auto;margin-top:18px;color:var(--c,var(--acento))}
+.grafico text{font-family:'Source Sans 3',system-ui,sans-serif;font-size:11px;fill:var(--suave)}
+.grafico text.fim{fill:var(--texto);font-weight:600}
+.h{display:grid;grid-template-columns:1fr auto 58px 44px;gap:8px;align-items:center;min-height:52px;border-top:1px solid var(--linha);font-size:15px}
+.hist{border-bottom:1px solid var(--linha)}
+.hist .h:first-child{border-top:0}
+.h .d{color:var(--suave)}
+.h .k{font-weight:600;text-align:right;white-space:nowrap}
+.h .r{text-align:right;color:var(--suave);white-space:nowrap}
+.h .up{font-size:11.5px;color:var(--acento);margin-left:8px;font-weight:600}
+.h .down{font-size:11.5px;color:var(--suave);margin-left:8px;font-weight:600}
+.btn-perigo{width:100%;margin-top:12px;border-color:#6B3434;color:var(--erro)}
+.btn-perigo:hover{background:#2A1B1E}
+.lapis{width:44px;height:44px;border:0;background:none;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lapis:hover{background:#222a33}
+.lapis:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
+
+/* login */
 .auth{max-width:420px;margin:0 auto;padding-top:clamp(24px,10vh,96px);display:flex;flex-direction:column;gap:28px}
 .auth-topo{text-align:center}
 .auth-topo svg{display:block;margin:0 auto}
-.btn-auth{display:block;width:100%;max-width:240px;margin:24px auto 0;min-height:46px}
-.estreito{max-width:640px;margin:0 auto}
 .auth h1{font-size:34px}
-.abas{display:flex;gap:8px}
-.abas .chip{flex:1;border-radius:12px}
-.ref{background:var(--card);border-radius:16px;padding:20px;margin:16px 0;display:flex;flex-direction:column;gap:6px}
-.ref .rotulo{font-size:13px;color:var(--suave)}
-.ref .kg{font-size:44px}
-.hist{margin-top:24px}
-.hist h2{font-size:16px;margin-bottom:10px;color:#C9D1DB}
-.linha-h{display:flex;align-items:center;gap:8px;padding:4px 0 4px;border-bottom:1px solid var(--linha);font-size:15px}
-.linha-h .val{margin-left:auto;text-align:right}
-.btn-perigo{width:100%;margin-top:12px;border-color:#6B3434;color:var(--erro)}
-.btn-perigo:hover{background:#2A1B1E}
-.btn-perigo[disabled]{opacity:.6}
-.lapis{width:44px;height:44px;border:0;background:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.lapis:hover{background:#222a33}
-.lapis:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
+.auth .abas-t .aba{flex:1;text-align:center}
+.btn-auth{display:block;width:100%;max-width:240px;margin:24px auto 0;min-height:46px}
+
+/* janelas (novo/editar) */
 .fundo{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:10}
-.sheet{width:100%;max-width:480px;max-height:92vh;overflow-y:auto;background:var(--bg);border:1px solid var(--linha);border-radius:20px 20px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+.sheet{width:100%;max-width:480px;max-height:92vh;overflow-y:auto;background:var(--bg);border:1px solid var(--linha);border-radius:12px 12px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
 .sheet h2{font-size:20px;margin-bottom:16px}
 .acoes{display:flex;gap:10px;margin-top:8px}
 .acoes .btn{flex:1}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);max-width:90%;padding:12px 18px;border-radius:12px;background:var(--card);border:1px solid var(--linha);font-size:14px;z-index:20;display:none}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);max-width:90%;padding:12px 18px;border-radius:6px;background:var(--card);border:1px solid var(--linha);font-size:14px;z-index:20;display:none}
 #toast.erro{border-color:var(--erro);color:var(--erro)}
-.voltar{background:none;border:0;color:var(--suave);cursor:pointer;min-height:44px;padding:0;margin-bottom:8px;font-size:15px}
+
 @media (min-width:700px){
-  :root{--larg:760px}
-  #app{padding:32px 28px 120px}
-  .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+  :root{--larg:600px}
+  #app{padding-top:32px}
   .fundo{align-items:center;padding:20px}
-  .sheet{border-radius:20px;max-width:460px}
-}
-@media (min-width:1024px){
-  :root{--larg:1120px}
-}
-@media (min-width:1500px){
-  :root{--larg:1240px}
-}
-/* o card se adapta à PRÓPRIA largura (não à da tela): estreito = carga embaixo do nome */
-.cell{display:grid;min-width:0;container-type:inline-size}
-@container (max-width:370px){
-  .card{grid-template-columns:auto minmax(0,1fr)}
-  .card-ref{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+  .sheet{border-radius:12px;max-width:460px}
 }
 @media (max-width:360px){
-  #app{padding:16px 14px 110px}
-  .topo h1{font-size:22px}
-  .kg{font-size:24px}
-  .ref .kg{font-size:36px}
-  .card{padding:14px}
-  .auth h1{font-size:28px}
+  #app{padding-left:16px;padding-right:16px}
+  .tit,.auth h1{font-size:28px}
+  .kg .n{font-size:24px}
+  .grande .n{font-size:60px}
+  .resumo b{font-size:19px}
+  .cab-d h1{font-size:calc(var(--t,26px) - 4px)}
 }
-@media (max-height:480px){.auth{padding-top:16px}.fab{height:48px;bottom:12px}#app{padding-bottom:80px}}
-@media (prefers-reduced-motion:no-preference){.card,.btn,.chip{transition:background .15s}}
+@media (max-height:480px){.auth{padding-top:16px}#app{padding-bottom:90px}}
+@media (prefers-reduced-motion:no-preference){.lin,.btn,.aba,.link{transition:background .15s,color .15s}}
 </style>
 </head>
 <body>
@@ -148,6 +191,7 @@ const lsSet = (k,v) => { try { v == null ? localStorage.removeItem(k) : localSto
 const st = {
   token: lsGet('token'),
   view: 'auth',      // auth | home | detalhe
+  painel: 'evolucao', // aba do detalhe: evolucao | historico
   aba: 'entrar',     // entrar | criar
   grupo: '',         // filtro do servidor
   busca: '',         // filtro local por nome
@@ -172,7 +216,7 @@ const ICONES = {
   costa: '<path d="M4 5.5 12 8l8-2.5-1.5 8L12 20l-6.5-6.5z"/><path d="M12 8v12"/>',
   perna: '<path d="M3 17v-3.5l3.5-1L9 8l2 2.5c1.2 1.2 3 1.7 5 2.2l4 1.3c.7.3 1 .8 1 1.6V17z"/><path d="M3 20h18"/>',
   braco: '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
-  ombro: '<path d="M2.5 19.5c0-5 4-8.5 9.5-8.5s9.5 3.5 9.5 8.5"/><circle cx="12" cy="6.5" r="3"/>'
+  ombro: '<circle cx="6" cy="11" r="3"/><path d="M9 11h8"/><path d="M17 8v6M20.5 9.5v3"/><path d="M6 14v7"/>'
 };
 const avatar = (g, extra = '') => `<span class="av ${extra}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONES[g] || ICONES.braco}</svg></span>`;
 const rotulo = g => (GRUPOS.find(x => x[0] === g) || [g, g])[1];
@@ -236,9 +280,9 @@ function telaAuth() {
   const criar = st.aba === 'criar';
   return `<main class="auth">
     <div class="auth-topo">${iconeHalter}<h1 class="titulo" style="margin-top:12px">Carga Control</h1></div>
-    <div class="abas" role="group" aria-label="Entrar ou criar conta">
-      <button class="chip" data-action="aba" data-valor="entrar" aria-pressed="${!criar}">Entrar</button>
-      <button class="chip" data-action="aba" data-valor="criar" aria-pressed="${criar}">Criar conta</button>
+    <div class="abas-t" role="group" aria-label="Entrar ou criar conta">
+      <button class="aba" data-action="aba" data-valor="entrar" aria-pressed="${!criar}">Entrar</button>
+      <button class="aba" data-action="aba" data-valor="criar" aria-pressed="${criar}">Criar conta</button>
     </div>
     <form id="form-auth" novalidate>
       ${criar ? `<div class="campo"><label for="nome">Nome</label><input id="nome" autocomplete="name"></div>` : ''}
@@ -250,23 +294,59 @@ function telaAuth() {
   </main>`;
 }
 
+// ===== datas e números do visual novo =====
+const pad = n => String(n).padStart(2, '0');
+// Date local -> "2026-12-27" (sem toISOString, que usa UTC e pode virar o dia)
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+// "2026-12-23" -> "23/12" (e com o ano abreviado se não for o ano atual)
+const fmtDiaMes = d => { const [, m, dia] = String(d).slice(0, 10).split('-'); return dia + '/' + m; };
+const fmtCurta = d => { const a = String(d).slice(0, 4); return fmtDiaMes(d) + (a === String(new Date().getFullYear()) ? '' : '/' + a.slice(2)); };
+// diferença com sinal: +2,5 / −2,5 (o menos de verdade, não hífen)
+const fmtSinal = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmtKg(Math.abs(n));
+
+// dias da semana atual (segunda a domingo) e em quais deles existe registro
+function semanaAtual() {
+  const hoje = new Date();
+  const comRegistro = new Set(st.registros.map(r => String(r.data).slice(0, 10)));
+  const segunda = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - ((hoje.getDay() + 6) % 7));
+  const nomes = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'];
+  return nomes.map((nome, i) => {
+    const s = iso(new Date(segunda.getFullYear(), segunda.getMonth(), segunda.getDate() + i));
+    return { nome, letra: nome[0].toUpperCase(), treinou: comRegistro.has(s), hoje: s === iso(hoje) };
+  });
+}
+
+function faixaSemana() {
+  const dias = semanaAtual();
+  const feitos = dias.filter(d => d.treinou);
+  const txt = feitos.length === 1 ? '1 treino' : feitos.length + ' treinos';
+  const aria = 'Esta semana: ' + txt + (feitos.length ? ' (' + feitos.map(d => d.nome).join(', ') + ')' : '');
+  return `<div class="semana" role="img" aria-label="${aria}">
+    <div class="t">Esta semana<b>${txt}</b></div>
+    ${dias.map(d => `<div class="dia${d.hoje ? ' hj' : ''}"><i class="${d.treinou ? 'f' : ''}${d.hoje ? ' ho' : ''}"></i>${d.letra}</div>`).join('')}
+  </div>`;
+}
+
+const iconeMais = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12151A" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+
 function telaHome() {
-  const chips = [['', 'Todos'], ...GRUPOS].map(([v, t]) =>
-    `<button class="chip" data-action="grupo" data-valor="${v}" aria-pressed="${st.grupo === v}">${t}</button>`).join('');
+  const abas = [['', 'Todos'], ...GRUPOS].map(([v, t]) =>
+    `<button class="aba" data-action="grupo" data-valor="${v}" aria-pressed="${st.grupo === v}">${t}</button>`).join('');
   return `<main>
-    <div class="topo"><h1 class="titulo">Meus exercícios</h1>
-      <button class="btn btn-peq" data-action="sair">Sair</button></div>
+    <div class="topo"><span class="marca">Carga Control</span>
+      <button class="link" data-action="sair">Sair</button></div>
+    <h1 class="titulo tit">Meus exercícios</h1>
+    ${faixaSemana()}
     <div class="busca">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA4B2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA4B2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <label for="busca" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar exercício</label>
       <input id="busca" type="search" placeholder="Buscar exercício" value="${esc(st.busca)}">
     </div>
-    <div class="chips" role="group" aria-label="Filtrar por grupo muscular">${chips}</div>
+    <div class="abas-t" role="group" aria-label="Filtrar por grupo muscular">${abas}</div>
+    <div class="cab"><span class="rot">Exercício</span><span class="rot">Carga</span></div>
     <div class="lista" id="lista">${listaHtml()}</div>
   </main>
-  <button class="fab" data-action="novoEx">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#12151A" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-    Novo exercício</button>`;
+  <div class="rodape"><button class="btn btn-pri" data-action="novoEx">${iconeMais} Novo exercício</button></div>`;
 }
 
 function listaHtml() {
@@ -277,40 +357,94 @@ function listaHtml() {
   }
   return itens.map(e => {
     const r = refDe(e.id);
-    return `<div class="cell"><button class="card" style="--c:${corDe(e.grupo)}" data-action="abrir" data-id="${e.id}">
+    return `<button class="lin" style="--c:${corDe(e.grupo)}" data-action="abrir" data-id="${e.id}">
       ${avatar(e.grupo)}
-      <div class="card-main"><span class="nome">${esc(e.nome)}</span><span class="tag">${esc(rotulo(e.grupo))}</span></div>
-      <div class="card-ref">${r
-        ? `<span class="kg">${fmtKg(r.pesoMax)} kg</span><span class="sub">${r.repeticoes} reps · ${fmtData(r.data)}</span>`
-        : `<span class="sub">sem registro</span>`}</div>
-    </button></div>`;
+      <span><span class="nome">${esc(e.nome)}</span><span class="meta"><b>${esc(rotulo(e.grupo))}</b>${r ? r.repeticoes + ' reps · ' + fmtData(r.data) : 'sem registro'}</span></span>
+      <span class="kg">${r ? `<span class="n">${fmtKg(r.pesoMax)}</span><span class="u">kg</span>` : '<span class="u">—</span>'}</span>
+    </button>`;
   }).join('');
 }
 
 const iconeLapis = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA4B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
 
+// gráfico de linha da carga ao longo dos registros (os últimos 12), desenhado em SVG
+function graficoHtml(regs, e) {
+  // regs vem do mais novo pro mais antigo; no gráfico o tempo corre da esquerda pra direita
+  const pts = regs.slice(0, 12).reverse();
+  if (pts.length < 2) return '<p class="vazio">Faça mais um registro para ver a evolução.</p>';
+  const W = 360, H = 200, L = 38, R = 14, T = 26, B = 30;
+  const vals = pts.map(p => parseFloat(p.pesoMax));
+  const min = Math.min(...vals), max = Math.max(...vals);
+  const amp = max - min;
+  // passo das linhas de grade conforme a variação (2,5 / 5 / 10 / 20 kg)
+  const passo = amp <= 10 ? 2.5 : amp <= 25 ? 5 : amp <= 60 ? 10 : 20;
+  let lo = Math.floor(min / passo) * passo, hi = Math.ceil(max / passo) * passo;
+  if (lo === hi) { lo = Math.max(0, lo - passo); hi = hi + passo; } // carga sempre igual: linha reta no meio
+  const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const x = i => L + 8 + (W - L - R - 16) * (i / (pts.length - 1));
+  let grade = '';
+  for (let t = lo; t <= hi + 1e-9; t += passo) {
+    grade += `<line x1="${L}" y1="${y(t).toFixed(1)}" x2="${W - R}" y2="${y(t).toFixed(1)}" stroke="#2E3744" stroke-width="1"${t === lo ? '' : ' stroke-dasharray="2 4"'}/>
+      <text x="${L - 8}" y="${(y(t) + 4).toFixed(1)}" text-anchor="end">${fmtKg(t)}</text>`;
+  }
+  const linha = pts.map((p, i) => `${x(i).toFixed(1)},${y(vals[i]).toFixed(1)}`).join(' ');
+  const bolas = pts.map((p, i) => i === pts.length - 1
+    ? `<circle cx="${x(i).toFixed(1)}" cy="${y(vals[i]).toFixed(1)}" r="6" fill="currentColor"/>`
+    : `<circle cx="${x(i).toFixed(1)}" cy="${y(vals[i]).toFixed(1)}" r="4" fill="#12151A" stroke="currentColor" stroke-width="2"/>`).join('');
+  // no máximo ~6 datas no eixo, sempre incluindo a mais recente
+  const salto = Math.ceil(pts.length / 6);
+  const datas = pts.map((p, i) => (pts.length - 1 - i) % salto === 0
+    ? `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle"${i === pts.length - 1 ? ' class="fim"' : ''}>${fmtDiaMes(p.data)}</text>` : '').join('');
+  const ultimo = pts.length - 1;
+  const valorFinal = `<text class="fim" x="${x(ultimo).toFixed(1)}" y="${(y(vals[ultimo]) - 12).toFixed(1)}" text-anchor="middle">${fmtKg(vals[ultimo])}</text>`;
+  const aria = `Carga de ${e.nome}: de ${fmtKg(vals[0])} kg em ${fmtDiaMes(pts[0].data)} para ${fmtKg(vals[ultimo])} kg em ${fmtDiaMes(pts[ultimo].data)}`;
+  return `<svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">${grade}
+    <polyline points="${linha}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${bolas}${valorFinal}${datas}</svg>`;
+}
+
+function historicoHtml(regs) {
+  return `<div class="hist">${regs.map((x, i) => {
+    // quanto subiu (ou desceu) em relação ao registro anterior (o próximo da lista, que é mais antigo)
+    const ant = regs[i + 1];
+    const d = ant ? parseFloat(x.pesoMax) - parseFloat(ant.pesoMax) : 0;
+    const delta = d > 0 ? `<span class="up">${fmtSinal(d)}</span>` : d < 0 ? `<span class="down">${fmtSinal(d)}</span>` : '';
+    return `<div class="h"><span class="d">${fmtData(x.data)}</span>
+      <span class="k">${fmtKg(x.pesoMax)} kg${delta}</span><span class="r">${x.repeticoes} reps</span>
+      <button class="lapis" data-action="editar" data-id="${x.id}" aria-label="Editar o registro de ${fmtData(x.data)}">${iconeLapis}</button></div>`;
+  }).join('')}</div>`;
+}
+
 function telaDetalhe() {
   const e = st.atual;
-  const regs = st.registros.filter(r => r.exercicioId === e.id);
+  const regs = st.registros.filter(r => r.exercicioId === e.id); // do mais novo pro mais antigo
   const r = regs[0];
-  return `<main class="estreito" style="--c:${corDe(e.grupo)}">
+  let corpo = '';
+  if (r) {
+    const dif = parseFloat(r.pesoMax) - parseFloat(regs[regs.length - 1].pesoMax);
+    const evolucao = regs.length < 2 ? '<b>—</b>' : `<b${dif > 0 ? ' class="v"' : ''}>${fmtSinal(dif)}<u>kg</u></b>`;
+    const abas = [['evolucao', 'Evolução'], ['historico', 'Histórico']].map(([v, t]) =>
+      `<button class="aba" data-action="painel" data-valor="${v}" aria-pressed="${st.painel === v}">${t}</button>`).join('');
+    corpo = `<section class="resumo" aria-label="Resumo">
+        <div><span class="rot">Evolução</span>${evolucao}</div>
+        <div><span class="rot">Registros</span><b>${regs.length}</b></div>
+        <div><span class="rot">Desde</span><b style="font-size:19px">${fmtCurta(regs[regs.length - 1].data)}</b></div>
+      </section>
+      <div class="painel"><div class="abas-t" role="group" aria-label="Evolução ou histórico">${abas}</div>
+        ${st.painel === 'evolucao' ? graficoHtml(regs, e) : historicoHtml(regs)}</div>`;
+  }
+  return `<main style="--c:${corDe(e.grupo)}">
     <button class="voltar" data-action="voltar">← Voltar</button>
-    <div class="topo" style="flex-wrap:nowrap;justify-content:flex-start;gap:14px">${avatar(e.grupo, 'av-g')}
-      <div style="min-width:0"><h1 class="titulo" style="font-size:24px;overflow-wrap:break-word">${esc(e.nome)}</h1>
-      <span class="tag" style="display:inline-block;margin-top:8px">${esc(rotulo(e.grupo))}</span></div>
-      <button class="lapis" style="margin-left:auto" data-action="editarEx" aria-label="Editar nome e grupo do exercício">${iconeLapis}</button></div>
-    <section class="ref" aria-label="Carga de referência">
-      
-      ${r ? `<span class="kg">${fmtKg(r.pesoMax)} kg</span><span class="sub">${r.repeticoes} reps · último treino em ${fmtData(r.data)}</span>`
-          : `<span class="sub" style="font-size:15px">Ainda sem registros. Faça o primeiro!</span>`}
+    <div class="cab-d">${avatar(e.grupo, 'av-g')}
+      <div style="min-width:0"><h1 class="titulo" style="--t:${e.nome.length <= 12 ? 26 : e.nome.length <= 20 ? 21 : 18}px">${esc(e.nome)}</h1><div class="grp">${esc(rotulo(e.grupo))}</div></div>
+      <button class="link" data-action="editarEx" aria-label="Editar nome e grupo do exercício">Editar</button></div>
+    <section class="grande" aria-label="Carga de referência">
+      ${r ? `<span class="n">${fmtKg(r.pesoMax)}</span><span class="u">kg</span><div class="m">${r.repeticoes} reps · último treino em ${fmtData(r.data)}</div>`
+          : '<p class="suave" style="font-size:16px">Ainda sem registros. Faça o primeiro!</p>'}
     </section>
-    <button class="btn btn-pri" style="width:100%" data-action="novoReg">Novo registro</button>
-    <section class="hist"><h2>Histórico</h2>
-      ${regs.length ? regs.map(x => `<div class="linha-h"><span>${fmtData(x.data)}</span><span class="val"><strong>${fmtKg(x.pesoMax)} kg</strong> × ${x.repeticoes}</span>
-          <button class="lapis" data-action="editar" data-id="${x.id}" aria-label="Editar o registro de ${fmtData(x.data)}">${iconeLapis}</button></div>`).join('')
-        : '<p class="vazio" style="padding:16px 0">Nenhum registro ainda.</p>'}
-    </section>
-  </main>`;
+    ${corpo}
+  </main>
+  <div class="rodape"><button class="btn btn-pri" data-action="novoReg">Novo registro</button></div>`;
 }
 
 function modalHtml() {
@@ -436,7 +570,8 @@ $app.addEventListener('click', e => {
   else if (action === 'aba') { st.aba = valor; render(); }
   else if (action === 'sair') sair();
   else if (action === 'grupo') { st.grupo = valor; carregarHome(); }
-  else if (action === 'abrir') { st.atual = st.exercicios.find(x => x.id === Number(id)); st.view = 'detalhe'; render(); window.scrollTo(0, 0); }
+  else if (action === 'abrir') { st.atual = st.exercicios.find(x => x.id === Number(id)); st.view = 'detalhe'; st.painel = 'evolucao'; render(); window.scrollTo(0, 0); }
+  else if (action === 'painel') { st.painel = valor; render(); }
   else if (action === 'voltar') { st.view = 'home'; render(); }
   else if (action === 'novoEx') { st.editandoEx = false; st.modal = 'exercicio'; render(); }
   else if (action === 'editarEx') { st.editandoEx = true; st.modal = 'exercicio'; render(); }
