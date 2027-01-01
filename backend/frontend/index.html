@@ -30,26 +30,26 @@ h1,h2,h3,p{margin:0}
 #app{max-width:var(--larg);margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(18px + env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) calc(130px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
 .titulo{font-family:var(--disp);font-weight:400;letter-spacing:-.02em}
 .suave{color:var(--suave)}
-.rot{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);font-weight:500}
+.rot{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);font-weight:500}
 
 /* topo e títulos */
 .topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.marca{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
-.link{min-height:44px;padding:0 2px;background:none;border:0;color:var(--suave);cursor:pointer;font-size:14px;text-decoration:underline;text-decoration-color:var(--linha);text-underline-offset:6px}
+.marca{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
+.link{min-height:44px;padding:0 2px;background:none;border:0;color:var(--suave);cursor:pointer;font-size:16px;text-decoration:underline;text-decoration-color:var(--linha);text-underline-offset:6px}
 .link:hover{color:var(--texto)}
 .link:focus-visible,.voltar:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
 .tit{font-size:34px;line-height:1.05;margin:0 0 18px}
 
 /* botões e campos */
-.btn{min-height:48px;padding:0 20px;border-radius:6px;border:1px solid var(--linha);background:transparent;cursor:pointer;font-weight:600}
+.btn{min-height:48px;padding:0 20px;border-radius:6px;border:1px solid var(--linha);background:transparent;cursor:pointer;font-weight:600;font-size:17px}
 .btn:hover{background:var(--card)}
 .btn-pri{background:var(--acento);color:var(--acento-tx);border-color:var(--acento)}
 .btn-pri:hover{background:#d6f77a}
 .btn[disabled]{opacity:.6;cursor:wait}
-input,select{width:100%;height:52px;padding:0 14px;border-radius:6px;border:1px solid var(--linha);background:var(--card)}
+input,select{width:100%;height:54px;padding:0 14px;font-size:18px;border-radius:6px;border:1px solid var(--linha);background:var(--card)}
 input::placeholder{color:var(--suave)}
 input:focus,select:focus,.btn:focus-visible,.lin:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
-label{display:block;font-size:14px;font-weight:500;color:#C9D1DB;margin-bottom:6px}
+label{display:block;font-size:16px;font-weight:500;color:#C9D1DB;margin-bottom:6px}
 .campo{margin-bottom:16px}
 .senha-wrap{position:relative}
 .senha-wrap input{padding-right:54px}
@@ -59,14 +59,14 @@ label{display:block;font-size:14px;font-weight:500;color:#C9D1DB;margin-bottom:6
 
 /* barra de ações fixa embaixo (no lugar do botão flutuante) */
 .rodape{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:28px max(22px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));background:linear-gradient(rgba(18,21,26,0),var(--bg) 45%);pointer-events:none}
-.rodape .btn{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:calc(var(--larg) - 44px);margin:0 auto;min-height:52px;font-size:16px}
+.rodape .btn{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:calc(var(--larg) - 44px);margin:0 auto;min-height:54px;font-size:18px}
 
 /* faixa "esta semana" */
 .semana{display:grid;grid-template-columns:auto repeat(7,1fr);align-items:end;gap:6px;padding:14px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);margin-bottom:12px}
-.semana .t{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);line-height:1.5;padding-right:12px}
-.semana .t b{display:block;font-family:var(--disp);font-weight:400;font-size:19px;letter-spacing:-.02em;color:var(--texto);text-transform:none;white-space:nowrap}
-.dia{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11px;color:var(--suave)}
-.dia i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--linha);display:block}
+.semana .t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);line-height:1.5;padding-right:12px}
+.semana .t b{display:block;font-family:var(--disp);font-weight:400;font-size:22px;letter-spacing:-.02em;color:var(--texto);text-transform:none;white-space:nowrap}
+.dia{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;color:var(--suave)}
+.dia i{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--linha);display:block}
 .dia i.f{background:var(--acento);border-color:var(--acento)}
 .dia i.ho{border-color:var(--acento)}
 .dia i.f.ho{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--acento)}
@@ -74,12 +74,12 @@ label{display:block;font-size:14px;font-weight:500;color:#C9D1DB;margin-bottom:6
 
 /* busca e abas de texto */
 .busca{position:relative;margin-bottom:6px}
-.busca svg{position:absolute;left:2px;top:14px}
-.busca input{height:48px;padding:0 0 0 32px;border:0;border-bottom:1px solid var(--linha);border-radius:0;background:transparent}
+.busca svg{position:absolute;left:2px;top:17px}
+.busca input{height:52px;padding:0 0 0 32px;border:0;border-bottom:1px solid var(--linha);border-radius:0;background:transparent}
 .busca input:focus{outline:0;border-bottom-color:var(--acento)}
-.abas-t{display:flex;gap:22px;overflow-x:auto;border-bottom:1px solid var(--linha);scrollbar-width:none}
+.abas-t{display:flex;gap:14px;overflow-x:auto;border-bottom:1px solid var(--linha);scrollbar-width:none}
 .abas-t::-webkit-scrollbar{display:none}
-.aba{flex:0 0 auto;min-height:46px;padding:0;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--suave);font-weight:500;font-size:15px;cursor:pointer}
+.aba{flex:0 0 auto;min-height:46px;padding:0;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--suave);font-weight:500;font-size:16px;cursor:pointer}
 .aba:hover{color:var(--texto)}
 .aba[aria-pressed="true"]{color:var(--texto);border-bottom-color:var(--acento)}
 .aba:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
@@ -93,42 +93,46 @@ label{display:block;font-size:14px;font-weight:500;color:#C9D1DB;margin-bottom:6
 .av{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--c,var(--acento));background:color-mix(in srgb,var(--c,var(--acento)) 16%,transparent)}
 .av svg{width:58%;height:58%}
 .av-g{width:60px;height:60px;border-radius:10px}
-.nome{display:block;font-size:17px;font-weight:500;line-height:1.2;overflow-wrap:break-word}
-.meta{display:block;font-size:13px;color:var(--suave);margin-top:4px}
-.meta b{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;color:var(--c,var(--acento));margin-right:8px}
+.nome{display:block;font-size:20px;font-weight:500;line-height:1.2;overflow-wrap:break-word}
+.meta{display:block;font-size:15px;color:var(--suave);margin-top:5px}
+.meta b{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--c,var(--acento));margin-right:8px}
 .kg{text-align:right;line-height:1;white-space:nowrap}
-.kg .n{font-family:var(--disp);font-size:28px;letter-spacing:-.01em}
-.kg .u{font-size:12px;color:var(--suave);margin-left:3px}
-.vazio{padding:32px 8px;text-align:center;color:var(--suave);line-height:1.5}
+.kg .n{font-family:var(--disp);font-size:32px;letter-spacing:-.01em}
+.kg .u{font-size:14px;color:var(--suave);margin-left:3px}
+.kg .reps{display:block;margin-top:7px;font-size:15px;color:var(--suave)}
+.kg .reps b{font-size:22px;font-weight:700;color:var(--texto);margin-right:2px}
+.vazio{font-size:16px;padding:32px 8px;text-align:center;color:var(--suave);line-height:1.5}
 
 /* detalhe */
-.voltar{background:none;border:0;color:var(--suave);cursor:pointer;min-height:44px;padding:0;font-size:15px}
+.voltar{background:none;border:0;color:var(--suave);cursor:pointer;min-height:44px;padding:0;font-size:17px}
 .cab-d{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:4px}
 .cab-d h1{font-size:var(--t,26px);line-height:1.1;overflow-wrap:break-word;hyphens:auto}
-.grp{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--c,var(--acento));margin-top:7px}
+.grp{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--c,var(--acento));margin-top:7px}
 .grande{margin:26px 0 0}
 .grande .n{font-family:var(--disp);font-size:72px;line-height:1;letter-spacing:-.02em}
-.grande .u{font-size:22px;color:var(--suave);margin-left:8px}
-.grande .m{font-size:14px;color:var(--suave);margin-top:8px}
+.grande .u{font-size:26px;color:var(--suave);margin-left:8px}
+.grande .m{font-size:17px;color:var(--suave);margin-top:10px}
+.grande .m b{font-size:28px;font-weight:700;color:var(--texto);margin-right:2px}
 .resumo{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);margin:22px 0 0}
 .resumo div{padding:14px 0 14px 14px;border-left:1px solid var(--linha)}
 .resumo div:first-child{border-left:0;padding-left:0}
 .resumo .rot{display:block;margin-bottom:6px}
-.resumo b{font-family:var(--disp);font-weight:400;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
-.resumo b u{text-decoration:none;font-family:'Source Sans 3',system-ui,sans-serif;font-size:12px;color:var(--suave);margin-left:3px;letter-spacing:0}
+.resumo b{font-family:var(--disp);font-weight:400;font-size:26px;letter-spacing:-.02em;white-space:nowrap}
+.resumo b u{text-decoration:none;font-family:'Source Sans 3',system-ui,sans-serif;font-size:14px;color:var(--suave);margin-left:3px;letter-spacing:0}
 .resumo b.v{color:var(--acento)}
 .painel{margin-top:22px}
 .grafico{display:block;width:100%;max-width:480px;height:auto;margin-top:18px;color:var(--c,var(--acento))}
-.grafico text{font-family:'Source Sans 3',system-ui,sans-serif;font-size:11px;fill:var(--suave)}
+.grafico text{font-family:'Source Sans 3',system-ui,sans-serif;font-size:13px;fill:var(--suave)}
 .grafico text.fim{fill:var(--texto);font-weight:600}
-.h{display:grid;grid-template-columns:1fr auto 58px 44px;gap:8px;align-items:center;min-height:52px;border-top:1px solid var(--linha);font-size:15px}
+.h{display:grid;grid-template-columns:1fr auto auto 44px;gap:14px;align-items:center;min-height:62px;border-top:1px solid var(--linha);font-size:18px}
 .hist{border-bottom:1px solid var(--linha)}
 .hist .h:first-child{border-top:0}
 .h .d{color:var(--suave)}
-.h .k{font-weight:600;text-align:right;white-space:nowrap}
-.h .r{text-align:right;color:var(--suave);white-space:nowrap}
-.h .up{font-size:11.5px;color:var(--acento);margin-left:8px;font-weight:600}
-.h .down{font-size:11.5px;color:var(--suave);margin-left:8px;font-weight:600}
+.h .k{font-weight:700;text-align:right;white-space:nowrap;line-height:1.25}
+.h .r{text-align:right;color:var(--suave);white-space:nowrap;font-size:16px}
+.h .r b{font-size:24px;font-weight:700;color:var(--texto);margin-right:2px}
+.h .up{display:block;font-size:14px;color:var(--acento);font-weight:600}
+.h .down{display:block;font-size:14px;color:var(--suave);font-weight:600}
 .btn-perigo{width:100%;margin-top:12px;border-color:#6B3434;color:var(--erro)}
 .btn-perigo:hover{background:#2A1B1E}
 .lapis{width:44px;height:44px;border:0;background:none;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -146,10 +150,10 @@ label{display:block;font-size:14px;font-weight:500;color:#C9D1DB;margin-bottom:6
 /* janelas (novo/editar) */
 .fundo{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet{width:100%;max-width:480px;max-height:92vh;overflow-y:auto;background:var(--bg);border:1px solid var(--linha);border-radius:12px 12px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
-.sheet h2{font-size:20px;margin-bottom:16px}
+.sheet h2{font-size:24px;margin-bottom:16px}
 .acoes{display:flex;gap:10px;margin-top:8px}
 .acoes .btn{flex:1}
-#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);max-width:90%;padding:12px 18px;border-radius:6px;background:var(--card);border:1px solid var(--linha);font-size:14px;z-index:20;display:none}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);max-width:90%;padding:12px 18px;border-radius:6px;background:var(--card);border:1px solid var(--linha);font-size:16px;z-index:20;display:none}
 #toast.erro{border-color:var(--erro);color:var(--erro)}
 
 @media (min-width:700px){
@@ -165,6 +169,14 @@ label{display:block;font-size:14px;font-weight:500;color:#C9D1DB;margin-bottom:6
   .grande .n{font-size:60px}
   .resumo b{font-size:19px}
   .cab-d h1{font-size:calc(var(--t,26px) - 4px)}
+  .dia i{width:18px;height:18px}
+  .semana .t{font-size:10.5px;padding-right:8px}
+  .semana .t b{font-size:18px}
+  .nome{font-size:18px}
+  .kg .n{font-size:26px}
+  .kg .reps b{font-size:19px}
+  .h .r b{font-size:20px}
+  .aba{font-size:16px}
 }
 @media (max-height:480px){.auth{padding-top:16px}#app{padding-bottom:90px}}
 @media (prefers-reduced-motion:no-preference){.lin,.btn,.aba,.link{transition:background .15s,color .15s}}
@@ -304,14 +316,14 @@ const fmtCurta = d => { const a = String(d).slice(0, 4); return fmtDiaMes(d) + (
 // diferença com sinal: +2,5 / −2,5 (o menos de verdade, não hífen)
 const fmtSinal = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmtKg(Math.abs(n));
 
-// dias da semana atual (segunda a domingo) e em quais deles existe registro
+// dias da semana atual (domingo a sábado) e em quais deles existe registro
 function semanaAtual() {
   const hoje = new Date();
   const comRegistro = new Set(st.registros.map(r => String(r.data).slice(0, 10)));
-  const segunda = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - ((hoje.getDay() + 6) % 7));
-  const nomes = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'];
+  const domingo = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - hoje.getDay()); // getDay(): 0 = domingo
+  const nomes = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
   return nomes.map((nome, i) => {
-    const s = iso(new Date(segunda.getFullYear(), segunda.getMonth(), segunda.getDate() + i));
+    const s = iso(new Date(domingo.getFullYear(), domingo.getMonth(), domingo.getDate() + i));
     return { nome, letra: nome[0].toUpperCase(), treinou: comRegistro.has(s), hoje: s === iso(hoje) };
   });
 }
@@ -359,8 +371,8 @@ function listaHtml() {
     const r = refDe(e.id);
     return `<button class="lin" style="--c:${corDe(e.grupo)}" data-action="abrir" data-id="${e.id}">
       ${avatar(e.grupo)}
-      <span><span class="nome">${esc(e.nome)}</span><span class="meta"><b>${esc(rotulo(e.grupo))}</b>${r ? r.repeticoes + ' reps · ' + fmtData(r.data) : 'sem registro'}</span></span>
-      <span class="kg">${r ? `<span class="n">${fmtKg(r.pesoMax)}</span><span class="u">kg</span>` : '<span class="u">—</span>'}</span>
+      <span><span class="nome">${esc(e.nome)}</span><span class="meta"><b>${esc(rotulo(e.grupo))}</b>${r ? fmtData(r.data) : 'sem registro'}</span></span>
+      <span class="kg">${r ? `<span class="n">${fmtKg(r.pesoMax)}</span><span class="u">kg</span><span class="reps"><b>${r.repeticoes}</b> reps</span>` : '<span class="u">—</span>'}</span>
     </button>`;
   }).join('');
 }
@@ -409,8 +421,8 @@ function historicoHtml(regs) {
     const ant = regs[i + 1];
     const d = ant ? parseFloat(x.pesoMax) - parseFloat(ant.pesoMax) : 0;
     const delta = d > 0 ? `<span class="up">${fmtSinal(d)}</span>` : d < 0 ? `<span class="down">${fmtSinal(d)}</span>` : '';
-    return `<div class="h"><span class="d">${fmtData(x.data)}</span>
-      <span class="k">${fmtKg(x.pesoMax)} kg${delta}</span><span class="r">${x.repeticoes} reps</span>
+    return `<div class="h"><span class="d">${fmtCurta(x.data)}</span>
+      <span class="k">${fmtKg(x.pesoMax)} kg${delta}</span><span class="r"><b>${x.repeticoes}</b> reps</span>
       <button class="lapis" data-action="editar" data-id="${x.id}" aria-label="Editar o registro de ${fmtData(x.data)}">${iconeLapis}</button></div>`;
   }).join('')}</div>`;
 }
@@ -428,7 +440,7 @@ function telaDetalhe() {
     corpo = `<section class="resumo" aria-label="Resumo">
         <div><span class="rot">Evolução</span>${evolucao}</div>
         <div><span class="rot">Registros</span><b>${regs.length}</b></div>
-        <div><span class="rot">Desde</span><b style="font-size:19px">${fmtCurta(regs[regs.length - 1].data)}</b></div>
+        <div><span class="rot">Desde</span><b style="font-size:23px">${fmtCurta(regs[regs.length - 1].data)}</b></div>
       </section>
       <div class="painel"><div class="abas-t" role="group" aria-label="Evolução ou histórico">${abas}</div>
         ${st.painel === 'evolucao' ? graficoHtml(regs, e) : historicoHtml(regs)}</div>`;
@@ -439,7 +451,7 @@ function telaDetalhe() {
       <div style="min-width:0"><h1 class="titulo" style="--t:${e.nome.length <= 12 ? 26 : e.nome.length <= 20 ? 21 : 18}px">${esc(e.nome)}</h1><div class="grp">${esc(rotulo(e.grupo))}</div></div>
       <button class="link" data-action="editarEx" aria-label="Editar nome e grupo do exercício">Editar</button></div>
     <section class="grande" aria-label="Carga de referência">
-      ${r ? `<span class="n">${fmtKg(r.pesoMax)}</span><span class="u">kg</span><div class="m">${r.repeticoes} reps · último treino em ${fmtData(r.data)}</div>`
+      ${r ? `<span class="n">${fmtKg(r.pesoMax)}</span><span class="u">kg</span><div class="m"><b>${r.repeticoes}</b> reps · último treino em ${fmtData(r.data)}</div>`
           : '<p class="suave" style="font-size:16px">Ainda sem registros. Faça o primeiro!</p>'}
     </section>
     ${corpo}
